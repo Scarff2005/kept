@@ -201,7 +201,7 @@ All three values were syntactically valid JSON and valid ISO dates, so schema va
 
 The fix: after parsing the model JSON, any date phrase is re-checked with the deterministic parser anchored on today. When the parser can resolve the phrase, its date wins (`2026-12-25` and `2027-01-08` in the examples above). Vague words like "ASAP" stay without a date. A `due_text` that is neither a resolvable date nor a vague date word is dropped. The rules are covered by `test_overrides_wrong_model_calendar_dates` and `test_non_date_due_text_is_dropped`.
 
-The same testing showed two softer model habits: it sometimes skips an optional low-priority item, and once copied a decision into the action list as well. Those are left visible rather than hidden: the user can delete an item in one click, and the offline engine remains available if the model is rate limited.
+The same testing showed two softer model habits: it sometimes drops an item, and once copied a decision into the action list as well. In a 23 December 2026 live run on `notes_1_standup.txt` the model returned 4 of the 6 action items, omitting the low-priority "nice to have" and the boardroom reminder. Those are left visible rather than hidden: the offline engine finds all 6 items on the same note and remains one setting away (`KEPT_AI_PROVIDER=offline`) if the model is rate limited or misses something, and the user can delete or re-add items in one click.
 
 ## What I would improve with more time
 

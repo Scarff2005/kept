@@ -228,7 +228,7 @@
     $("result-summary").textContent = data.summary || "";
     var engine = $("result-engine");
     engine.textContent = data.engine.indexOf("offline") === 0
-      ? "Offline fallback"
+      ? (data.engine === "offline-fallback" || data.fallback_reason ? "Offline fallback" : "Offline engine")
       : "Model: " + data.engine;
     engine.className = "engine-tag " + (data.engine.indexOf("offline") === 0 ? "offline" : "");
 
