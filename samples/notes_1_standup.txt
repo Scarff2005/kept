@@ -1,0 +1,11 @@
+Monday standup, 21 December
+Present: Thabo, Lerato, Sipho, me
+
+- Thabo will send the client the revised quote by Friday.
+- Lerato to update the onboarding guide, due tomorrow.
+- Action: Sipho to follow up with the hosting provider about the SSL certificate ASAP.
+- I'll prepare the demo environment for the client review on 8 Jan.
+- We decided to go with the cheaper hosting tier.
+- Question: do we need a separate staging domain?
+- Remember to book the boardroom for Thursday's review.
+- Nice to have: refresh the team photos whenever there's time.
