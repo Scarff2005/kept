@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kept. Messy notes in. One action list out.</title>
+  <meta name="description" content="Kept turns meeting notes, voice transcripts and message dumps into one prioritised action list.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      </div>
+      <div>
+        <p class="wordmark">kept<span class="dot">.</span></p>
+        <p class="tagline">Messy notes in. One action list out.</p>
+      </div>
+    </div>
+    <div id="engine-pill" class="engine-pill" title="Checking the extraction engine">checking engine</div>
+  </header>
+
+  <main class="layout">
+    <section class="capture-col" aria-label="Capture notes">
+      <div class="card capture-card">
+        <div class="card-head">
+          <h1>Drop the mess here</h1>
+          <p class="muted">Paste meeting notes, a voice-note transcript or a chat dump. Kept pulls out the summary and the action items, with owners and dates where the text gives them.</p>
+        </div>
+        <form id="capture-form" autocomplete="off">
+          <div class="field-row">
+            <label class="field">
+              <span>Title <em>optional</em></span>
+              <input id="note-title" type="text" maxlength="80" placeholder="e.g. Monday standup">
+            </label>
+            <label class="field">
+              <span>Project <em>optional</em></span>
+              <input id="note-project" type="text" maxlength="60" placeholder="e.g. Website rebuild" list="project-suggestions">
+              <datalist id="project-suggestions"></datalist>
+            </label>
+          </div>
+          <label class="field">
+            <span>Notes</span>
+            <textarea id="note-text" rows="9" maxlength="20000" required
+              placeholder="e.g. Standup 23 Dec. Thabo will send the client the revised quote by Friday. I'll update the deployment checklist today. Decision: we go with the cheaper hosting tier. Who is chasing the domain transfer?"></textarea>
+          </label>
+          <div class="form-actions">
+            <button id="organise-btn" class="btn primary" type="submit">
+              <span class="btn-label">Organise notes</span>
+            </button>
+            <span class="hint">Action items are deduplicated across every note.</span>
+          </div>
+        </form>
+        <div id="capture-error" class="error-banner" hidden></div>
+      </div>
+
+      <div id="result-card" class="card result-card" hidden aria-live="polite">
+        <div class="result-head">
+          <div>
+            <p class="eyebrow">Just extracted</p>
+            <h2 id="result-title" class="result-title"></h2>
+          </div>
+          <span id="result-engine" class="engine-tag"></span>
+        </div>
+        <p id="result-summary" class="result-summary"></p>
+        <div id="result-fallback" class="fallback-note" hidden></div>
+        <div id="result-items"></div>
+        <div id="result-duplicates" class="dupe-note" hidden></div>
+        <div id="result-extras" class="extras"></div>
+      </div>
+    </section>
+
+    <section class="track-col" aria-label="Tracker">
+      <div class="stats-strip" id="stats-strip">
+        <div class="stat"><span id="stat-open" class="stat-num">0</span><span class="stat-label">Open</span></div>
+        <div class="stat"><span id="stat-today" class="stat-num">0</span><span class="stat-label">Due today</span></div>
+        <div class="stat"><span id="stat-overdue" class="stat-num warn">0</span><span class="stat-label">Overdue</span></div>
+        <div class="stat"><span id="stat-done" class="stat-num">0</span><span class="stat-label">Done</span></div>
+      </div>
+
+      <div class="card tracker-card">
+        <nav class="tabs" role="tablist" aria-label="Tracker views">
+          <button class="tab active" data-tab="list" role="tab" aria-selected="true">Action list</button>
+          <button class="tab" data-tab="plan" role="tab" aria-selected="false">Today's plan</button>
+          <button class="tab" data-tab="ask" role="tab" aria-selected="false">Ask notes</button>
+        </nav>
+
+        <div id="pane-list" class="pane">
+          <div class="toolbar">
+            <div class="chips" id="status-chips">
+              <button class="chip active" data-status="open">Open</button>
+              <button class="chip" data-status="done">Done</button>
+              <button class="chip" data-status="all">All</button>
+            </div>
+            <select id="project-filter" aria-label="Filter by project">
+              <option value="">All projects</option>
+            </select>
+          </div>
+          <div id="items-list" class="items-list"></div>
+        </div>
+
+        <div id="pane-plan" class="pane" hidden>
+          <p class="muted small">What matters most right now: overdue first, then today, the week ahead, and anything marked high priority.</p>
+          <div id="plan-list" class="items-list"></div>
+        </div>
+
+        <div id="pane-ask" class="pane" hidden>
+          <p class="muted small">Ask a question about anything in your past notes. Answers come only from your notes, with the sources named.</p>
+          <form id="ask-form" class="ask-form">
+            <input id="ask-input" type="text" maxlength="500" placeholder="e.g. What did we decide about hosting?" required>
+            <button id="ask-btn" class="btn primary" type="submit">Ask</button>
+          </form>
+          <div id="ask-result" class="ask-result" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Runs on your machine. Notes live in a local SQLite file.</span>
+    <span>Python · FastAPI · SQLite · any OpenAI-compatible model</span>
+  </footer>
+  <noscript><p class="error-banner">Kept needs JavaScript enabled to run the interface.</p></noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>
