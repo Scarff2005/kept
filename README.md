@@ -23,7 +23,9 @@ Built as the mini project for The Innoverse Junior Developer application (2027).
 
 Requires Python 3.11 or newer.
 
-Windows (PowerShell):
+**Fastest on Windows: double-click `Start Kept.cmd` in this folder** (or the Kept shortcut on the Desktop). It prepares the local environment if needed, starts the server at `http://127.0.0.1:8765`, opens that address in your browser, and keeps running until you close the window. Double-clicking again while it is already running just reopens the browser.
+
+Windows (PowerShell, manual):
 
 ```powershell
 cd kept
